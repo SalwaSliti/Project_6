@@ -1,20 +1,20 @@
-let projets = window.localStorage.getItem("works");
-if (projets === null){
+let works = window.localStorage.getItem("works");
+if (works === null){
     
 const reponse = await fetch("http://localhost:5678/api/works");
-projets = await reponse.json();
+works = await reponse.json();
 console.log("Statut API :", reponse.status, reponse.ok);
-const valeurProjets = JSON.stringify(projets);
-window.localStorage.setItem("projets", valeurProjets);
+const valeurWorks = JSON.stringify(works);
+window.localStorage.setItem("works", valeurWorks);
 }else {
-    projets = JSON.parse(projets);
+    works = JSON.parse(works);
 }
-console.log("Données reçues :", projets);
+console.log("Données reçues :", works);
 
 //Fonction de génération des projets
-function genererProjets(projets) {
-    for(let i = 0; i < projets.length; i++) {
-            const projet = projets[i];
+function genererProjets(works) {
+    for(let i = 0; i < works.length; i++) {
+            const projet = works[i];
 
 //Projets
 
@@ -23,6 +23,7 @@ const projetElement = document.createElement("figure");
 
 const imageElement = document.createElement("img");
 imageElement.src = projet.imageUrl;
+imageElement.alt ="";
 
 const titleElement = document.createElement("figcaption");
 titleElement.innerText = projet.title;
@@ -33,8 +34,7 @@ const sectionGallery = document.querySelector(".gallery");
 sectionGallery.appendChild(projetElement);
 projetElement.appendChild(imageElement);
 projetElement.appendChild(titleElement);
-}
+    }
 }
 
-genererProjets(projets);
-console.log(genererProjets)
+genererProjets(works);
