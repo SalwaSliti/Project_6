@@ -2,7 +2,7 @@ const db = require('./../models');
 const Works = db.works
 
 exports.findAll = async (req, res) =>  {
-	const works = await Works.findAll({include: 'category'});
+	const works = await Works.findAll({include: [{ model: db.categories, as: 'category' }]});
 	return res.status(200).json(works);
 }
 
