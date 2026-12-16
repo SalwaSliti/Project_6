@@ -25,11 +25,12 @@
 <main>
 	<section id="login">
 		<h2>Log in</h2>
-		<form action="#" method="post">
-			<label for="name">E-mail</label>
-			<input type="text" name="email" id="email">
-			<label for="email">Mot de passe</label>
-			<input type="email" name="password" id="password">
+		<p class="login-message" role="status" aria-live="polite"></p>
+		<form class="form-login" action="#" method="post">
+			<label for="email">E-mail</label>
+			<input type="email" name="email" id="email" required>
+			<label for="password">Mot de passe</label>
+			<input type="password" name="password" id="password" required>
 			<input type="submit" value="Se connecter">
 		</form>
 		<p><a>Mot de passe oublié</a></p>
@@ -43,6 +44,6 @@
 		</ul>
 	</nav>
 </footer>
-<script type="module" src="./projets.js"></script>
+<script type="module" src="./login.js"></script>
 </body>
 </html>
