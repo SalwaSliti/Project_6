@@ -47,16 +47,12 @@ function ajouterLienModifier() {
   iconeModifier.classList.add("fa-regular", "fa-pen-to-square");
 
   const lienModifier = document.createElement("a");
-  lienModifier.href = "./assets/modale.html";
+  lienModifier.href = "";
   lienModifier.textContent = "modifier"
-  lienModifier.classList.add("lien-modifier");
-
-  
+  lienModifier.classList.add("lien-modifier");  
   
   titrePortfolio.append(lienModifier);
   lienModifier.prepend(iconeModifier);
-
-  
 };
 
 
