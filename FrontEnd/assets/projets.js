@@ -4,16 +4,6 @@ console.log("Statut API :", reponse.status, reponse.ok);
 
 console.log("Données reçues :", works);
 
-const sectionGallery = document.querySelector(".gallery");
-
-//Neutralise les caractères qui seraient interprétés comme du HTML
-function echapperHTML(texte) {
-    return texte
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-}
 
 //Fonction de génération des projets sur la page du site
 function genererProjets(projets) {
@@ -27,27 +17,44 @@ function genererProjets(projets) {
         .join("");
 }
 
+const sectionGallery = document.querySelector(".gallery");
 genererProjets(works);
 
-//Création boutons : une entrée par id de catégorie
+//Boutons filtre
+
+//Fonction qui transforme les caractères qui ont un sens spécial en HTML (>,< ou ") en texte
+//l'ordre compte : remplacer & en premier
+function echapperHTML(texte) {
+    return texte
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+}
+
+//Création boutons
 const conteneurBoutons = document.querySelector(".btn-filter");
-const categories = new Map(
-    works.map((projet) => [projet.category.id, projet.category.name])
-);
+const categories = [
+    ...new Map(works.map((projet) => [projet.category.id, projet.category])).values()
+];
 
 conteneurBoutons.innerHTML = `
-    <button>Tous</button>
-    ${[...categories]
-        .map(([id, nom]) => `<button data-category-id="${id}">${echapperHTML(nom)}</button>`)
+<button>Tous</button>
+${categories
+        .map((categorie) => `<button data-category-id="${categorie.id}">${echapperHTML(categorie.name)}</button>`)
         .join("")}
 `;
 
 //fonction qui filtre les catégories
 function filtrerProjets(categorie) {
-    const projetsFiltres = categorie === null
-        ? works
-        : works.filter((projet) => projet.category.id === categorie);
+    let projetsFiltres;
 
+    if (categorie === null) {
+        projetsFiltres = works;
+    } else {
+        projetsFiltres = works.filter((projet) => projet.category.id === categorie);
+    }
+    sectionGallery.innerHTML = "";
     genererProjets(projetsFiltres);
 }
 

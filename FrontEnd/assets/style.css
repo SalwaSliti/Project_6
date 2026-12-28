@@ -264,11 +264,16 @@ footer nav ul {
 
 /*login page*/
 .login-page {
+	display: flex;
+	flex-direction: column;
     min-height: 100vh;
 }
+.login-page > header,
+.login-page > main {
+	width: 100%;
+}
 .login-page main {
-    flex: 1;
-	
+    flex: 1;	
 }
 #login {	
 	width: 50%;
@@ -328,5 +333,4 @@ input[type="submit"]{
 	color : white;
 	width: 100%;
     box-sizing: border-box;
-	gap: 10px;
 }

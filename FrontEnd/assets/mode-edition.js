@@ -1,58 +1,46 @@
-const lienConnexion = document.querySelector('#lien-connexion');
-const token = window.localStorage.getItem("token");
+const lienConnexion = document.querySelector("#lien-connexion");
+const token = localStorage.getItem("token");
 
 if (token) {
+  activerModeConnecte();
+}
+
+function activerModeConnecte() {
   lienConnexion.textContent = "logout";
-  modeEdition();  
-  document.querySelector('.btn-filter').hidden = true;
+  lienConnexion.addEventListener("click", deconnecter);
+  document.querySelector(".btn-filter").hidden = true;
+  afficherBandeauEdition();
   ajouterLienModifier();
 }
 
-lienConnexion.addEventListener("click", (event) => {
-    if (token) {
-        event.preventDefault();
-        window.localStorage.removeItem("token");
-        window.location.href = "./index.html";
-    }
-});
+function deconnecter(event) {
+  event.preventDefault();
+  localStorage.removeItem("token");
+  window.location.href = "./index.html";
+}
 
-function modeEdition() {
-  //Bandeau noir
-  const bandeauEdition = document.createElement("div");
-  bandeauEdition.classList.add("bandeau-edition");
-
-  const imageBandeau = document.createElement("img");
-  imageBandeau.src = "./assets/icons/edition.png";
-  imageBandeau.alt = "";
-
-  const texteBandeau = document.createElement("p");
-  texteBandeau.textContent = "Mode édition";
-
-  bandeauEdition.append(imageBandeau, texteBandeau);
-  document.body.prepend(bandeauEdition);
-};
+function afficherBandeauEdition() {
+  document.body.insertAdjacentHTML(
+    "afterbegin",
+    `<div class="bandeau-edition">
+      <i class="fa-regular fa-pen-to-square"></i>
+      <p>Mode édition</p>
+    </div>`
+  );
+}
 
 function ajouterLienModifier() {
-  //Icône "modifier"
-  const portfolio = document.querySelector("#portfolio");
-  const titreProjets = portfolio.querySelector("h2");
+  const titreProjets = document.querySelector("#portfolio h2");
 
-  const titrePortfolio = document.createElement("div");
-  titrePortfolio.classList.add("titre-portfolio");
+  titreProjets.insertAdjacentHTML(
+    "beforebegin",
+    `<div class="titre-portfolio">
+      <a href="" class="lien-modifier">
+        <i class="fa-regular fa-pen-to-square"></i>modifier
+      </a>
+    </div>`
+  );
 
-  titreProjets.replaceWith(titrePortfolio);
-  titrePortfolio.append(titreProjets);
-
-  const iconeModifier = document.createElement("i");
-  iconeModifier.classList.add("fa-regular", "fa-pen-to-square");
-
-  const lienModifier = document.createElement("a");
-  lienModifier.href = "";
-  lienModifier.textContent = "modifier"
-  lienModifier.classList.add("lien-modifier");  
-  
-  titrePortfolio.append(lienModifier);
-  lienModifier.prepend(iconeModifier);
-};
-
-
+  // Place le titre existant dans le nouveau conteneur, avant le lien
+  titreProjets.previousElementSibling.prepend(titreProjets);
+}

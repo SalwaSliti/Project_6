@@ -8,10 +8,10 @@ formulaireConnexion.addEventListener("submit", async (event) => {
     messageConnexion.textContent = "";
     //FormData récupère les valeurs de form    
     const donneesFormulaire = new FormData(formulaireConnexion);
-        const identifiants = {
-            email: donneesFormulaire.get("email"),
-            password: donneesFormulaire.get("password")
-        };
+    const identifiants = {
+        email: donneesFormulaire.get("email"),
+        password: donneesFormulaire.get("password")
+    };
     // Le try/catch permet d'afficher un message si l'API est inaccessible.
     try {
         //Envoie les identifiants renseignés à l'API
@@ -21,36 +21,36 @@ formulaireConnexion.addEventListener("submit", async (event) => {
             body: JSON.stringify(identifiants)
         });
 
-    if (reponse.status === 404) {
-        messageConnexion.textContent = "Utilisateur inexistant";
+        if (reponse.status === 404) {
+            messageConnexion.textContent = "Utilisateur inexistant";
             return;
-    }
-    if (reponse.status === 401) {
-        messageConnexion.textContent = "Adresse e-mail ou mot de passe incorrect";
+        }
+        if (reponse.status === 401) {
+            messageConnexion.textContent = "Adresse e-mail ou mot de passe incorrect";
             return;
-    }
-    if (!reponse.ok) {
-         messageConnexion.textContent = "La connexion est momentanément indisponible.";
+        }
+        if (!reponse.ok) {
+            messageConnexion.textContent = "La connexion est momentanément indisponible.";
             return;
-    }
+        }
 
-    const resultat = await reponse.json();
+        const resultat = await reponse.json();
 
-    if (!resultat.token) {
-        messageConnexion.textContent = "La réponse du serveur est invalide.";
+        if (!resultat.token) {
+            messageConnexion.textContent = "La réponse du serveur est invalide.";
             return;
-    }
+        }
 
-    //Stocke le token et renvoie à la page index si connexion ok
-    localStorage.setItem("token", resultat.token);
-        window.location.href = "../index.html";
+        //Stocke le token et renvoie à la page index si connexion ok
+        localStorage.setItem("token", resultat.token);
+        window.location.href = "./index.html";
 
-    //Gère les erreurs si le serveur ne répond pas
+        //Gère les erreurs si le serveur ne répond pas
     } catch (erreur) {
         console.error("Erreur lors de la connexion :", erreur);
         messageConnexion.textContent =
             "La connexion est momentanément indisponible. Veuillez réessayer ultérieurement.";
-    }    
+    }
 });
 
 
