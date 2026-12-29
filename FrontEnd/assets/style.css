@@ -334,3 +334,20 @@ input[type="submit"]{
 	width: 100%;
     box-sizing: border-box;
 }
+
+/*Modale*/
+#modal {
+	border: none;
+	border-radius: 10px;
+}
+#modal::backdrop {
+	background: rgba(0, 0, 0, 0.4);
+}
+.modal-content {
+	padding: 30px;
+}
+.js-close-modal {
+	background-color: white;
+	border: none;
+	font-size: 24px;
+}

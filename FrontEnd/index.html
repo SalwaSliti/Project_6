@@ -56,7 +56,14 @@
 		</form>
 	</section>
 </main>
-
+	<dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-content">
+        <button type="button" class="js-close-modal" aria-label="Fermer">×</button>
+        <h3 id="modal-title">Galerie photo</h3>
+		<button>Ajouter une photo</button>
+        <div class="modal-gallery"></div>
+    </div>
+</dialog>
 <footer>
 	<nav>
 		<ul>
@@ -66,6 +73,7 @@
 </footer>
 <script type="module" src="./assets/projets.js"></script>
 <script type="module" src="./assets/mode-edition.js"></script>
+<script type="module" src="./assets/modale.js"></script>
 
 </body>
 </html>
