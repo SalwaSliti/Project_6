@@ -1,8 +1,7 @@
+import { afficherGalerieModale } from "./modale.js";
+import { echapperHTML } from "./utils.js";
 const reponse = await fetch("http://localhost:5678/api/works");
 const works = await reponse.json();
-console.log("Statut API :", reponse.status, reponse.ok);
-
-console.log("Données reçues :", works);
 
 
 //Fonction de génération des projets sur la page du site
@@ -19,19 +18,9 @@ function genererProjets(projets) {
 
 const sectionGallery = document.querySelector(".gallery");
 genererProjets(works);
+afficherGalerieModale(works);
 
 //Boutons filtre
-
-//Fonction qui transforme les caractères qui ont un sens spécial en HTML (>,< ou ") en texte
-//l'ordre compte : remplacer & en premier
-function echapperHTML(texte) {
-    return texte
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-}
-
 //Création boutons
 const conteneurBoutons = document.querySelector(".btn-filter");
 const categories = [

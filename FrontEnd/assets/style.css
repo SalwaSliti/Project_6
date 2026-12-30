@@ -344,9 +344,61 @@ input[type="submit"]{
 	background: rgba(0, 0, 0, 0.4);
 }
 .modal-content {
-	padding: 30px;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 630px;
+	height: 688px;
+}
+.modal-content h3 {
+	align-self: center;
+	font-size: 26px;
+	margin: 15px;
+}
+.modal-gallery {
+
+	overflow: auto;
+	max-width: 420px;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+	justify-content: center;
+	align-items: center;
+	margin: auto;
+	padding: 50px;
+	border-bottom: 1px solid #B3B3B3;
+}
+.modal-gallery img {
+	position: relative;
+	object-fit: cover;
+	width: 90%;
+	height: 90%;
+	padding: 20px 10px;
+}
+.modal-gallery .fa-solid {
+	position: absolute;
+	transform: translate(63px, -118px);
+	font-size: 11px;
+	color : white;
+	background-color: black;
+	padding: 4px 2px;
+	border-radius: 2px;
+}
+.modal-btn {
+	cursor: pointer;
+	font-family: 'Syne';
+	font-weight: 700;
+	color: white;
+	background-color: #1D6154;
+	margin : 2em auto;
+	padding: 10px 50px;
+	border: none;
+	border-radius: 60px;
 }
 .js-close-modal {
+	position: absolute;
+	cursor: pointer;
+	left: 93%;
+	bottom: 95%;
 	background-color: white;
 	border: none;
 	font-size: 24px;
